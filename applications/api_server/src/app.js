@@ -4,6 +4,8 @@ import cors from 'cors';
 
 import { environment_config } from './config/environment_config.js';
 import health_router from './routes/health.routes.js';
+import not_found_handler from './middleware/not_found_handler.js';
+import error_handler from './middleware/error_handler.js';
 
 const app = express();
 
@@ -24,5 +26,11 @@ app.use(express.urlencoded({ extended: true, limit: '10kb' }));
 
 // API routes
 app.use('/api/v1/health', health_router);
+
+// Handle unmatched routes
+app.use(not_found_handler);
+
+// Centralized error handling
+app.use(error_handler);
 
 export default app;

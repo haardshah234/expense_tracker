@@ -36,6 +36,10 @@ const environment_schema = z.object({
     ),
 
   CLIENT_ORIGIN: z.url(),
+
+  JWT_SECRET: z
+    .string()
+    .min(32, 'JWT_SECRET must contain at least 32 characters.'),
 });
 
 const environment_validation_result =
